@@ -1,0 +1,11 @@
+node_modules/
+.venv/
+__pycache__/
+*.bak
+*.bak[0-9]
+/models/
+test/clips/
+test/*.wav
+test/*.f32
+.DS_Store
+.env*

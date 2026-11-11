@@ -1,0 +1,20 @@
+{
+ "source": "/home/rani_beat/ne/ne5.nemo",
+ "params": 5161601,
+ "d_model": 128,
+ "n_layers": 12,
+ "subsampling_factor": 4,
+ "vocab_size": 256,
+ "blank_id": 256,
+ "sample_rate": 16000,
+ "n_mels": 80,
+ "n_fft": 512,
+ "win_length": 400,
+ "hop_length": 160,
+ "preemph": 0.97,
+ "log_zero_guard": 5.960464477539063e-08,
+ "normalize": "per_feature",
+ "std_eps": 1e-05,
+ "mel_norm": "slaney",
+ "max_seconds": 64
+}

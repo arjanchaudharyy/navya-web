@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Navya · Nepali speech to text in your browser</title>
+  <meta name="description" content="Navya is a small Nepali speech recognition model from Naamche Labs that runs entirely on your device.">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="name">Navya</span>
+        <span class="by">by Naamche Labs</span>
+      </div>
+      <span class="pill" id="device-pill" title="Inference runs locally with ONNX Runtime Web">On device</span>
+    </header>
+
+    <section class="hero">
+      <h1>Nepali speech to text that never leaves your browser.</h1>
+      <p class="lede">Talk in Nepali and watch it type as you speak, or drop in an audio file. The model downloads once, then everything
+        runs locally on your CPU. No server, no GPU, no upload.</p>
+    </section>
+
+    <section class="controls" aria-label="Model">
+      <div class="seg" role="radiogroup" aria-label="Model size" id="model-seg"></div>
+      <div class="seg seg-small" role="radiogroup" aria-label="Precision" id="prec-seg"></div>
+    </section>
+
+    <section class="stats" aria-label="Model stats">
+      <div class="stat"><span class="k">Model</span><span class="v" id="s-model">…</span><span class="sub" id="s-params"></span></div>
+      <div class="stat"><span class="k">Download</span><span class="v" id="s-size">…</span><span class="sub" id="s-ckpt"></span></div>
+      <div class="stat"><span class="k">Load time</span><span class="v" id="s-load">…</span><span class="sub" id="s-load-sub"></span></div>
+      <div class="stat"><span class="k">Processing</span><span class="v" id="s-proc">–</span><span class="sub" id="s-rtf"></span></div>
+    </section>
+
+    <section class="card input" id="drop">
+      <div class="actions">
+        <button class="btn primary" id="rec" disabled>
+          <span class="dot" aria-hidden="true"></span><span class="label">Record</span>
+        </button>
+        <label class="btn" id="upload-btn">
+          <input type="file" id="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm,.flac" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 16V4m0 0-5 5m5-5 5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Upload audio</span>
+        </label>
+      </div>
+      <div class="meter" aria-hidden="true"><div class="bar" id="level"></div></div>
+      <p class="hint" id="hint">Loading model…</p>
+    </section>
+
+    <section class="card out" aria-live="polite">
+      <div class="out-head">
+        <span class="k">Transcript</span>
+        <button class="ghost" id="copy" hidden>Copy</button>
+      </div>
+      <p class="transcript" id="transcript" lang="ne" data-state="idle"><span class="placeholder">तपाईंको बोली यहाँ देखिनेछ।</span></p>
+      <audio id="player" controls hidden></audio>
+    </section>
+
+    <footer class="foot">
+      <p id="foot-note">Navya is a compact FastConformer CTC model trained by Naamche Labs. This preview uses an
+        early checkpoint, so expect rough output while training continues.</p>
+      <p class="dim">Runs with ONNX Runtime Web (WebAssembly). Audio is processed in this tab only.</p>
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

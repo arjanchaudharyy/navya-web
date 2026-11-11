@@ -1,0 +1,12 @@
+{
+  "name": "navya-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/e2e.mjs"
+  },
+  "devDependencies": {
+    "onnxruntime-web": "^1.31.1",
+    "playwright": "^1.62.0"
+  }
+}

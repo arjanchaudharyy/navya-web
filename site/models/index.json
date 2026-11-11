@@ -1,0 +1,24 @@
+{
+ "models": [
+  {
+   "id": "navya-5m",
+   "label": "Navya-5M",
+   "params": 5161601,
+   "d_model": 128,
+   "n_layers": 12,
+   "checkpoint": "ne5.nemo",
+   "files": {
+    "w8": 7562846,
+    "int8": 9408850,
+    "fp32": 22713177
+   },
+   "lm": {
+    "file": "lm.bin",
+    "alpha": 0.5,
+    "beta": 0.5,
+    "order": 4,
+    "bytes": 5020452
+   }
+  }
+ ]
+}

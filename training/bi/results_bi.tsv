@@ -1,0 +1,37 @@
+bi5_e0.nemo	dev_tel 38.42	neptel02 69.1	fleurs_ne 58.73	ne_latin% 0.29	ls_clean_en 49.55	fleurs_en 74.94	en_devanagari% 0.03
+bi5_e1.nemo	dev_tel 36.9	neptel02 67.06	fleurs_ne 55.6	ne_latin% 0.0	ls_clean_en 40.78	fleurs_en 66.17	en_devanagari% 0.05
+bi5_e2.nemo	dev_tel 36.84	neptel02 64.79	fleurs_ne 55.39	ne_latin% 0.0	ls_clean_en 35.94	fleurs_en 63.33	en_devanagari% 0.08
+bi5_e3.nemo	dev_tel 35.37	neptel02 64.15	fleurs_ne 53.51	ne_latin% 0.0	ls_clean_en 32.68	fleurs_en 61.28	en_devanagari% 0.04
+bi5_e4.nemo	dev_tel 34.65	neptel02 64.26	fleurs_ne 53.76	ne_latin% 0.0	ls_clean_en 30.77	fleurs_en 58.89	en_devanagari% 0.15
+bi5_e5.nemo	dev_tel 33.53	neptel02 63.58	fleurs_ne 51.88	ne_latin% 0.0	ls_clean_en 29.3	fleurs_en 57.23	en_devanagari% 0.25
+bi5_e6.nemo	dev_tel 33.13	neptel02 62.26	fleurs_ne 51.49	ne_latin% 0.0	ls_clean_en 27.77	fleurs_en 55.36	en_devanagari% 0.04
+bi5_e7.nemo	dev_tel 32.4	neptel02 62.49	fleurs_ne 50.31	ne_latin% 0.0	ls_clean_en 26.17	fleurs_en 53.65	en_devanagari% 0.02
+bi5_e8.nemo	dev_tel 31.75	neptel02 60.45	fleurs_ne 49.97	ne_latin% 0.0	ls_clean_en 25.03	fleurs_en 52.45	en_devanagari% 0.03
+bi5_e9.nemo	dev_tel 31.27	neptel02 60.45	fleurs_ne 48.75	ne_latin% 0.0	ls_clean_en 24.3	fleurs_en 51.48	en_devanagari% 0.04
+bi5_e10.nemo	dev_tel 30.81	neptel02 58.52	fleurs_ne 48.63	ne_latin% 0.0	ls_clean_en 23.78	fleurs_en 51.13	en_devanagari% 0.05
+bi5_e11.nemo	dev_tel 30.06	neptel02 58.41	fleurs_ne 48.45	ne_latin% 0.0	ls_clean_en 23.54	fleurs_en 50.5	en_devanagari% 0.06
+bi5_e12.nemo	dev_tel 30.29	neptel02 58.41	fleurs_ne 48.33	ne_latin% 0.0	ls_clean_en 23.21	fleurs_en 49.98	en_devanagari% 0.03
+bi5_e13.nemo	dev_tel 30.29	neptel02 58.59	fleurs_ne 48.13	ne_latin% 0.0	ls_clean_en 23.13	fleurs_en 49.86	en_devanagari% 0.03
+bi5.nemo	dev_tel 30.29	neptel02 58.59	fleurs_ne 48.13	ne_latin% 0.0	ls_clean_en 23.13	fleurs_en 49.86	en_devanagari% 0.03
+bi5.nemo	dev_tel 30.29	neptel02 58.59	fleurs_ne 48.13	ne_latin% 0.0	ls_clean_en 23.13	fleurs_en 49.86	en_devanagari% 0.03	mix_wer 57.8
+nb26_e0.nemo	dev_tel 90.58	neptel02 96.83	fleurs_ne 98.05	ne_latin% 0.6	ls_clean_en 76.53	fleurs_en 90.66	en_devanagari% 0.84	mix_wer 84.61
+nb26_e1.nemo	dev_tel 60.86	neptel02 82.4	fleurs_ne 76.48	ne_latin% 0.21	ls_clean_en 33.49	fleurs_en 65.83	en_devanagari% 0.2	mix_wer 50.54
+nb26_e2.nemo	dev_tel 48.26	neptel02 74.84	fleurs_ne 65.9	ne_latin% 0.05	ls_clean_en 23.83	fleurs_en 54.14	en_devanagari% 0.1	mix_wer 38.58
+nb26_e3.nemo	dev_tel 42.57	neptel02 69.85	fleurs_ne 59.21	ne_latin% 0.08	ls_clean_en 19.04	fleurs_en 48.78	en_devanagari% 0.08	mix_wer 32.48
+nb26_e4.nemo	dev_tel 39.52	neptel02 68.34	fleurs_ne 55.14	ne_latin% 0.03	ls_clean_en 16.9	fleurs_en 46.73	en_devanagari% 0.36	mix_wer 29.7
+nb26_e5.nemo	dev_tel 36.65	neptel02 66.15	fleurs_ne 52.82	ne_latin% 0.09	ls_clean_en 14.85	fleurs_en 41.97	en_devanagari% 0.04	mix_wer 26.97
+nb26_e6.nemo	dev_tel 34.61	neptel02 64.11	fleurs_ne 51.05	ne_latin% 0.01	ls_clean_en 13.71	fleurs_en 40.87	en_devanagari% 0.09	mix_wer 25.6
+nb26_e7.nemo	dev_tel 34.13	neptel02 62.83	fleurs_ne 50.03	ne_latin% 0.0	ls_clean_en 13.07	fleurs_en 39.16	en_devanagari% 0.04	mix_wer 24.65
+nb26_e8.nemo	dev_tel 33.67	neptel02 62.83	fleurs_ne 49.97	ne_latin% 0.01	ls_clean_en 12.92	fleurs_en 38.68	en_devanagari% 0.03	mix_wer 24.42
+nb26.nemo	dev_tel 33.67	neptel02 62.83	fleurs_ne 49.97	ne_latin% 0.01	ls_clean_en 12.92	fleurs_en 38.68	en_devanagari% 0.03	mix_wer 24.42
+ne5_e0.nemo	dev_tel 33.37	neptel02 63.69	fleurs_ne 51.43	ne_latin% 0.0	ls_clean_en 100.14	fleurs_en 100.06	en_devanagari% 100.0	mix_wer 79.02
+ne5_e1.nemo	dev_tel 31.77	neptel02 61.81	fleurs_ne 48.69	ne_latin% 0.0	ls_clean_en 100.15	fleurs_en 100.74	en_devanagari% 100.0	mix_wer 78.77
+ne5_e2.nemo	dev_tel 30.78	neptel02 62.37	fleurs_ne 48.41	ne_latin% 0.0	ls_clean_en 100.45	fleurs_en 100.23	en_devanagari% 100.0	mix_wer 78.01
+ne5_e3.nemo	dev_tel 30.66	neptel02 58.82	fleurs_ne 47.43	ne_latin% 0.0	ls_clean_en 100.46	fleurs_en 100.35	en_devanagari% 100.0	mix_wer 78.55
+ne5_e4.nemo	dev_tel 29.86	neptel02 58.9	fleurs_ne 47.28	ne_latin% 0.0	ls_clean_en 101.25	fleurs_en 100.59	en_devanagari% 100.0	mix_wer 78.3
+ne5_e5.nemo	dev_tel 29.14	neptel02 59.05	fleurs_ne 46.35	ne_latin% 0.0	ls_clean_en 100.89	fleurs_en 100.39	en_devanagari% 100.0	mix_wer 77.72
+ne5_e6.nemo	dev_tel 28.72	neptel02 58.97	fleurs_ne 45.55	ne_latin% 0.0	ls_clean_en 100.93	fleurs_en 100.63	en_devanagari% 100.0	mix_wer 77.69
+ne5_e7.nemo	dev_tel 28.74	neptel02 57.31	fleurs_ne 45.15	ne_latin% 0.0	ls_clean_en 101.04	fleurs_en 100.5	en_devanagari% 100.0	mix_wer 77.97
+ne5_e8.nemo	dev_tel 28.5	neptel02 57.42	fleurs_ne 45.22	ne_latin% 0.0	ls_clean_en 101.03	fleurs_en 100.51	en_devanagari% 100.0	mix_wer 78.08
+ne5_e9.nemo	dev_tel 28.47	neptel02 57.27	fleurs_ne 45.08	ne_latin% 0.0	ls_clean_en 101.05	fleurs_en 100.5	en_devanagari% 100.0	mix_wer 77.81
+ne5.nemo	dev_tel 28.47	neptel02 57.27	fleurs_ne 45.08	ne_latin% 0.0	ls_clean_en 101.05	fleurs_en 100.5	en_devanagari% 100.0	mix_wer 77.81
