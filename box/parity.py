@@ -20,6 +20,7 @@ import os
 import subprocess
 import sys
 import time
+from typing import Any
 
 import numpy as np
 
@@ -30,7 +31,7 @@ AUDIO = "/home/kriti/neptel02/neptel/v0.2/audio"
 RANI = "/home/kriti/neptel02/rani-asr"
 
 
-def main(nemo_path, out_dir):
+def main(nemo_path: str, out_dir: str) -> None:
     import onnxruntime as ort
     import soundfile as sf
     import torch
@@ -43,7 +44,7 @@ def main(nemo_path, out_dir):
     vocab = json.load(open(os.path.join(out_dir, "vocab.json")))
 
     # 1. features: NeMo preprocessor vs numpy on the first 3 clips
-    feat_report = []
+    feat_report: list[dict[str, Any]] = []
     for f in files[:3]:
         a = AudioSegment.from_file(f, target_sr=16000).samples.astype(np.float32)
         with torch.no_grad():
@@ -98,7 +99,7 @@ def main(nemo_path, out_dir):
             hyps[f"{tag}_{k}"] = [navya_fe.transcribe(s, a, vocab)[0] for a in audios]
             print(f"{tag}_{k} %.1fs" % (time.time() - t))
 
-    results = {"features": feat_report}
+    results: dict[str, Any] = {"features": feat_report}
     for name, txt in hyps.items():
         path = os.path.join(out_dir, f"hyps_{name}.json")
         json.dump([{"seg": os.path.basename(f), "text": t} for f, t in zip(files, txt)],

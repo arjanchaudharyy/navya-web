@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node test/e2e.mjs"
+    "test": "node test/e2e.mjs",
+    "test:lm": "node lm/parity.mjs",
+    "test:features": "node test/features_check.mjs"
   },
   "devDependencies": {
     "onnxruntime-web": "^1.31.1",

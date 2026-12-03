@@ -9,6 +9,7 @@ import glob
 import json
 import os
 import sys
+from typing import Any
 
 import numpy as np
 import onnxruntime as ort
@@ -21,7 +22,7 @@ import navya_fe  # noqa: E402
 
 models = json.load(open(os.path.join(ROOT, "site/models/index.json")))["models"]
 clips = sorted(glob.glob(os.path.join(HERE, "clips/*.wav")))
-out = {}
+out: dict[str, dict[str, Any]] = {}
 for c in clips:
     x, sr = sf.read(c, dtype="float32")
     a = navya_fe.resample(x if x.ndim == 1 else x.mean(1), sr)

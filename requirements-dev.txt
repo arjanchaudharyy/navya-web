@@ -1,0 +1,5 @@
+# Light dev and CI tools. The export and parity scripts also need NeMo, torch and onnxruntime;
+# CI does not install them (see mypy.ini).
+numpy==2.5.5
+pytest==9.2.0
+mypy==2.4.1

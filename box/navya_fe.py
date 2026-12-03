@@ -12,10 +12,11 @@ NeMo AudioToMelSpectrogramPreprocessor (inference mode) does, in order:
   6. per_feature    (x - mean_t) / (std_t(unbiased) + 1e-5), over the valid frames
 Frames = 1 + len // hop. No dither at inference.
 """
-import json
 import math
+from typing import Any, Optional, Sequence
 
 import numpy as np
+import numpy.typing as npt
 
 SR = 16000
 N_FFT = 512
@@ -28,19 +29,20 @@ STD_EPS = 1e-5
 
 
 # --- mel filterbank (librosa.filters.mel, htk=False, norm="slaney") -----------------------------
-def _hz_to_mel(f):
+def _hz_to_mel(f: float) -> float:
     f_sp = 200.0 / 3
     min_log_hz, min_log_mel, logstep = 1000.0, 1000.0 / f_sp, math.log(6.4) / 27.0
     return f / f_sp if f < min_log_hz else min_log_mel + math.log(f / min_log_hz) / logstep
 
 
-def _mel_to_hz(m):
+def _mel_to_hz(m: float) -> float:
     f_sp = 200.0 / 3
     min_log_hz, min_log_mel, logstep = 1000.0, 1000.0 / f_sp, math.log(6.4) / 27.0
     return f_sp * m if m < min_log_mel else min_log_hz * math.exp(logstep * (m - min_log_mel))
 
 
-def mel_filterbank(sr=SR, n_fft=N_FFT, n_mels=N_MELS, fmin=0.0, fmax=None):
+def mel_filterbank(sr: int = SR, n_fft: int = N_FFT, n_mels: int = N_MELS, fmin: float = 0.0,
+                   fmax: Optional[float] = None) -> npt.NDArray[np.float32]:
     fmax = fmax or sr / 2
     n_bins = n_fft // 2 + 1
     fft_freqs = np.linspace(0, sr / 2, n_bins)
@@ -57,7 +59,7 @@ def mel_filterbank(sr=SR, n_fft=N_FFT, n_mels=N_MELS, fmin=0.0, fmax=None):
     return w.astype(np.float32)
 
 
-def window():
+def window() -> npt.NDArray[np.float64]:
     # torch.hann_window(400, periodic=False), zero-padded centred to n_fft
     n = np.arange(WIN)
     w = 0.5 - 0.5 * np.cos(2 * np.pi * n / (WIN - 1))
@@ -67,14 +69,14 @@ def window():
     return out
 
 
-_FB = None
-_WIN = None
+_FB: Optional[npt.NDArray[np.float64]] = None
+_WIN: Optional[npt.NDArray[np.float64]] = None
 
 
-def features(audio):
+def features(audio: npt.ArrayLike) -> npt.NDArray[np.float32]:
     """audio: float array at 16 kHz in [-1, 1]. Returns float32 [80, T]."""
     global _FB, _WIN
-    if _FB is None:
+    if _FB is None or _WIN is None:
         _FB, _WIN = mel_filterbank().astype(np.float64), window()
     x = np.asarray(audio, dtype=np.float64)
     x = np.concatenate([x[:1], x[1:] - PREEMPH * x[:-1]])
@@ -92,7 +94,7 @@ def features(audio):
 
 
 # --- resampler (same algorithm as the browser) ---------------------------------------------------
-def resample(x, sr_in, sr_out=SR, zeros=16):
+def resample(x: npt.ArrayLike, sr_in: float, sr_out: float = SR, zeros: int = 16) -> npt.NDArray[np.float64]:
     """Windowed-sinc resampler, arbitrary ratio, computed in float64. Mirrors resample() in navya.js."""
     x = np.asarray(x, dtype=np.float64)
     if sr_in == sr_out:
@@ -118,9 +120,10 @@ def resample(x, sr_in, sr_out=SR, zeros=16):
 
 
 # --- decoding ------------------------------------------------------------------------------------
-def greedy_ctc(logprobs, length, blank):
+def greedy_ctc(logprobs: npt.NDArray[Any], length: int, blank: int) -> list[int]:
     ids = logprobs[:length].argmax(-1)
-    out, prev = [], -1
+    out: list[int] = []
+    prev = -1
     for i in ids:
         i = int(i)
         if i != prev and i != blank:
@@ -129,7 +132,7 @@ def greedy_ctc(logprobs, length, blank):
     return out
 
 
-def detok(ids, vocab):
+def detok(ids: Sequence[int], vocab: Sequence[str]) -> str:
     # same as the browser: join pieces, U+2581 -> space; <unk> dropped
     s = "".join(vocab[i] for i in ids if vocab[i] != "<unk>")
     return " ".join(s.replace("▁", " ").split())
@@ -138,10 +141,10 @@ def detok(ids, vocab):
 CHUNK_S = 60
 
 
-def transcribe(session, audio16k, vocab):
+def transcribe(session: Any, audio16k: npt.NDArray[Any], vocab: Sequence[str]) -> tuple[str, list[int]]:
     """Chunk at 60 s (the exported positional table covers 64 s), run ONNX, greedy decode."""
     blank = len(vocab)
-    ids = []
+    ids: list[int] = []
     n = CHUNK_S * SR
     for s in range(0, max(len(audio16k), 1), n):
         seg = audio16k[s:s + n]
