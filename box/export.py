@@ -13,13 +13,16 @@ Writes to the output directory:
 Run with the system NeMo python for the export, then the venv python for quantisation
 (build.sh does both).
 """
+from __future__ import annotations
+
 import argparse
 import json
 import os
 import sys
+from typing import Any
 
 
-def export(nemo_path, out_dir, max_seconds=64):
+def export(nemo_path: str, out_dir: str, max_seconds: float = 64) -> None:
     import torch
     import nemo.collections.asr as nemo_asr
 
@@ -30,12 +33,12 @@ def export(nemo_path, out_dir, max_seconds=64):
     cfg = model.cfg
 
     class Wrapper(torch.nn.Module):
-        def __init__(self, m):
+        def __init__(self, m: Any) -> None:
             super().__init__()
             self.encoder = m.encoder
             self.decoder = m.decoder
 
-        def forward(self, audio_signal, length):
+        def forward(self, audio_signal: Any, length: Any) -> Any:
             enc, enc_len = self.encoder(audio_signal=audio_signal, length=length)
             logits = self.decoder.decoder_layers(enc).transpose(1, 2)
             return torch.log_softmax(logits, dim=-1), enc_len
@@ -128,7 +131,7 @@ def export(nemo_path, out_dir, max_seconds=64):
     print("exported", fp32, "params", n_params)
 
 
-def weight_only_int8(src, dst, min_size=4096):
+def weight_only_int8(src: str, dst: str, min_size: int = 4096) -> None:
     """int8 weights + per-channel fp32 scales, DequantizeLinear in front of each MatMul/Conv.
     Activations and arithmetic stay fp32, so every runtime (ORT CPU, ORT Web WASM) computes the same thing
     and accuracy stays at fp32 level; the download is ~4x smaller than fp32."""
@@ -139,11 +142,12 @@ def weight_only_int8(src, dst, min_size=4096):
     m = onnx.load(src)
     g = m.graph
     inits = {i.name: i for i in g.initializer}
-    uses = {}
+    uses: dict[str, int] = {}
     for n in g.node:
         for i in n.input:
             uses[i] = uses.get(i, 0) + 1
-    dq_nodes, count = [], 0
+    dq_nodes: list[Any] = []
+    count = 0
     for n in g.node:
         if n.op_type == "MatMul":
             wname, axis = n.input[1], 1        # [in, out]: one scale per output column
@@ -175,7 +179,7 @@ def weight_only_int8(src, dst, min_size=4096):
     print(f"weight-only int8: {count} weight tensors quantised")
 
 
-def quantize(out_dir):
+def quantize(out_dir: str) -> None:
     import numpy as np
     import onnxruntime as ort
     from onnxruntime.quantization import quantize_dynamic, QuantType

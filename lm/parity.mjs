@@ -18,3 +18,4 @@ for (const r of ref) {
   if (g === r.greedy.trim().split(/\s+/).join(" ")) gsame++;
 }
 console.log(`beam identical ${same}/${ref.length}, greedy identical ${gsame}/${ref.length}, beam ${(ms / (fr * 0.04)).toFixed(1)} ms per second of audio`);
+if (same !== ref.length || gsame !== ref.length) { console.error("FAIL: JS decoding differs from lm/beam.py"); process.exit(1); }

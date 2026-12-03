@@ -63,6 +63,18 @@ node test/e2e.mjs                      # headless Chromium, upload path, every m
 python3 serve.py                       # http://localhost:8765
 ```
 
+Checks that need no model run, no test clips and no browser (these run in CI on every pull request):
+
+```bash
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/mypy                         # type check (config in mypy.ini)
+.venv/bin/pytest -q                    # unit tests: front end, decoding, LM packer, index, server
+node lm/parity.mjs                     # JS beam search + LM vs lm/beam.py output
+.venv/bin/python test/make_synth_clips.py /tmp/clips && NAVYA_CLIPS=/tmp/clips node test/features_check.mjs
+```
+
+CI skips `test/e2e.mjs` and `test/live*.mjs`: they need the NepTel test clips (not in the repo) and a browser.
+
 First time on a new Mac: `python3 -m venv .venv && .venv/bin/pip install onnxruntime onnx numpy soundfile`
 and `npm install`.
 
