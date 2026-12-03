@@ -13,6 +13,8 @@ Writes to the output directory:
 Run with the system NeMo python for the export, then the venv python for quantisation
 (build.sh does both).
 """
+from __future__ import annotations
+
 import argparse
 import json
 import os

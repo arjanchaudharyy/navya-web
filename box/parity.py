@@ -14,6 +14,8 @@ Variants:
   onnx_fp32_nemofeat  ONNX fp32 fed NeMo's own preprocessor output (checks the export alone)
   web_*       soundfile + the browser's windowed-sinc resampler (navya_fe.resample)
 """
+from __future__ import annotations
+
 import glob
 import json
 import os

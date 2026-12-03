@@ -12,6 +12,8 @@ NeMo AudioToMelSpectrogramPreprocessor (inference mode) does, in order:
   6. per_feature    (x - mean_t) / (std_t(unbiased) + 1e-5), over the valid frames
 Frames = 1 + len // hop. No dither at inference.
 """
+from __future__ import annotations
+
 import math
 from typing import Any, Optional, Sequence
 
